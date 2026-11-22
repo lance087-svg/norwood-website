@@ -52,7 +52,7 @@ test('featured links resolve and calls remain separate from texts', () => {
       assert.equal(number, m[1] === 'tel' ? '9047686818' : '9044035261');
     }
     assert(!html.includes('9042386383'));
-    assert(html.includes('door-values.css?v=20261118b'));
+    assert.match(html, /href="door-values\.css\?v=\d+[a-z]?"/);
   }
   assert(read('door-values.css').includes('@media (max-width: 760px)'));
 });
