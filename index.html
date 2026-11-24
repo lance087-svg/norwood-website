@@ -278,6 +278,13 @@
   img { max-width: 100%; display: block; }
   .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
+  .holiday-hours {
+    padding: 12px 0;
+    background: var(--primary-deep);
+    color: var(--white);
+    text-align: center;
+  }
+
   /* TOP BAR */
   .topbar {
     background: var(--ink);
@@ -1160,6 +1167,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </button>
   </div>
 </header>
+
+<aside class="holiday-hours" id="thanksgiving-hours" aria-label="Thanksgiving hours" hidden>
+  <p class="container"><strong>Thanksgiving hours</strong> — We’ll be closed Thursday, November 26 through Sunday, November 29. We’ll reopen Monday, November 30 at 7:30 a.m.</p>
+</aside>
+<script>
+  (() => {
+    const banner = document.getElementById('thanksgiving-hours');
+    const reopensAt = Date.parse('2026-11-30T07:30:00-05:00');
+    banner.hidden = Date.now() >= reopensAt;
+  })();
+</script>
 
 <!-- FEATURED DOORS — HOMEPAGE HERO -->
 <section class="door-values" id="featured-doors" aria-labelledby="door-values-title">
