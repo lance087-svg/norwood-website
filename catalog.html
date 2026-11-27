@@ -859,7 +859,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="header ns-anniversary-header ns-anniversary-catalog">
   <div class="container header-inner">
-    <a href="/" class="logo">Norwood <em>Supply</em></a>
+    <div class="brand-lockup"><a href="/" class="logo">Norwood <em>Supply</em></a><span class="brand-tagline">DOORS · MILLWORK · BUILDING MATERIALS</span></div>
     <nav class="nav">
       <ul>
         <li><a href="/#products">Categories</a></li>
@@ -931,6 +931,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container">
     <div class="catalog-toolbar"><label for="catalog-sort">Sort by <select id="catalog-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A–Z</option></select></label></div>
     <p id="catalog-results" role="status" aria-live="polite">Showing 22 doors</p>
+    <aside class="shaker-construction-note" id="shaker-construction" aria-labelledby="shaker-construction-title" hidden><h2 id="shaker-construction-title">About our interior shaker doors</h2><p>These doors have a solid wood frame (stiles and rails) with smooth MDF panels. The frame is solid wood; the panels are MDF, so the door is not all-MDF or entirely solid wood. The primed surface is ready to paint. Slab and prehung choices are listed with each door below.</p></aside>
     <p id="catalog-empty" hidden>No matching doors. Try another search or category, or <a href="tel:9047686818">call us about other options</a>.</p>
     <div class="catalog-grid">
         <article id="door-12" class="catalog-card catalog-featured" data-cat="exterior">
@@ -1093,7 +1094,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a class="catalog-cta catalog-text" href="sms:9044035261?body=Hi%20Norwood%20Supply%2C%20is%20this%20door%20available%3F%20Half-Lite%20Fiberglass%20Prehung%20Door%20https%3A%2F%2Fwww.norwoodsupply.com%2Fcatalog.html%23door-13">Text about this door →</a>
           </div>
         </article>
-        <article id="door-14" class="catalog-card" data-cat="interior">
+        <article id="door-14" class="catalog-card" data-cat="interior" data-installed-image="images/featured-shaker-prehung.webp">
           <div class="catalog-image">
             <img src="https://static.wixstatic.com/media/b98b97_79031a4816c04aafa610694570b595a7~mv2.png" alt="2-Panel Shaker Interior Prehung Door" loading="lazy">
             <span class="catalog-tag">Interior</span>
@@ -1158,7 +1159,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a class="catalog-cta catalog-text" href="sms:9044035261?body=Hi%20Norwood%20Supply%2C%20is%20this%20door%20available%3F%202-Panel%20%26%205-Panel%20Shaker%20Interior%20Door%20Slabs%20https%3A%2F%2Fwww.norwoodsupply.com%2Fcatalog.html%23door-18">Text about this door →</a>
           </div>
         </article>
-        <article id="door-19" class="catalog-card" data-cat="interior">
+        <article id="door-19" class="catalog-card" data-cat="interior" data-installed-image="images/featured-shaker-prehung.webp">
           <div class="catalog-image">
             <img src="images/shaker-2panel-slab-only.webp" alt="Two-panel shaker door slab only, no installation jamb or trim" loading="lazy">
             <span class="catalog-tag">Interior</span>
@@ -1227,20 +1228,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="shaker-construction" id="shaker-construction" aria-labelledby="shaker-construction-title">
-  <div class="container">
-    <div class="eyebrow">A closer look</div>
-    <h2 id="shaker-construction-title">Solid wood frame. MDF panels. A substantial shaker door.</h2>
-    <p>Our popular panel-style shaker interior doors are not all-MDF doors. They combine a <strong>solid wood frame</strong> with <strong>MDF panels</strong> for the substantial feel and clean look local customers want.</p>
-    <dl>
-      <div><dt>Solid wood stiles and rails</dt><dd>The vertical sides (stiles) and horizontal members (rails) form the frame of the door itself. These parts are solid wood.</dd></div>
-      <div><dt>MDF panels</dt><dd>The recessed panels within that frame are medium-density fiberboard (MDF), with a smooth surface for painting. These doors are not made entirely of solid wood.</dd></div>
-      <div><dt>Slab vs. prehung</dt><dd>A $135 shaker slab is the door only, without the surrounding jamb. A $215 prehung shaker unit includes the door hung in a primed wood jamb. The door's stiles and rails are separate from that installation jamb.</dd></div>
-    </dl>
-    <p>The two-panel shaker is a popular starting point; five-panel styles are also available. Call <a href="tel:9047686818">(904) 768-6818</a> or <a href="sms:9044035261">text (904) 403-5261</a> with your opening size and a photo so we can help you choose. Confirm your style, size, swing and availability before ordering.</p>
-    <a href="#door-19">View the two-panel shaker slab →</a>
-  </div>
-</section>
+
 
 <section class="catalog-note">
   <div class="container">
@@ -1268,7 +1256,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 const cards = Array.from(document.querySelectorAll('.catalog-card'));
 const tabs = Array.from(document.querySelectorAll('.filter-tab'));
 const search = document.getElementById('catalog-search');
-let category = 'all';
+const shakerNote = document.getElementById('shaker-construction');
+const requestedCategory = new URLSearchParams(location.search).get('category');
+let category = requestedCategory === 'interior' ? 'interior' : 'all';
+tabs.forEach(tab => {
+  tab.classList.toggle('active', tab.dataset.filter === category);
+  tab.setAttribute('aria-pressed', String(tab.dataset.filter === category));
+});
 function filterCatalog() {
   const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   let count = 0;
@@ -1280,6 +1274,7 @@ function filterCatalog() {
   });
   document.getElementById('catalog-results').textContent = 'Showing ' + count + ' of ' + cards.length + ' doors';
   document.getElementById('catalog-empty').hidden = count !== 0;
+  shakerNote.hidden = category !== 'interior';
   tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.filter === category)));
 }
 tabs.forEach(tab => tab.addEventListener('click', () => {
@@ -1321,7 +1316,7 @@ if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
 <!-- Release only after the inquiry receiver has been deployed and verified. -->
 <script src="catalog-inquiry.js" data-endpoint="https://doorfinder-933963197210.us-central1.run.app"></script>
 
-<dialog id="photo-dialog" aria-labelledby="photo-title"><button type="button" id="photo-close">Close</button><h2 id="photo-title"></h2><img id="photo-full" alt=""><p id="photo-details"></p></dialog>
+<dialog id="photo-dialog" aria-labelledby="photo-title"><button type="button" id="photo-close">Close</button><h2 id="photo-title"></h2><img id="photo-full" alt=""><div class="photo-modal-controls"><button type="button" id="photo-prev" hidden>Previous photo</button><span id="photo-view-label">Door photo</span><button type="button" id="photo-next" hidden>Installed example</button></div><p id="photo-details"></p></dialog>
 <script src="catalog-gallery.js"></script>
 </body>
 </html>
