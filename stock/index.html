@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>In Stock Now — Norwood Supply, Jacksonville FL</title>
-<meta name="description" content="Live list of doors in stock right now at Norwood Supply, 6200 Norwood Ave, Jacksonville FL — prices, availability, and salvage deals. Call or text to hold one.">
+<meta name="description" content="Live list of doors and supplies in stock right now at Norwood Supply, 6200 Norwood Ave, Jacksonville FL — prices, availability, and salvage deals. Call or text to hold one.">
 <link rel="canonical" href="https://www.norwoodsupply.com/stock/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,6 +71,10 @@ main{padding:20px 0 60px}
 footer{background:var(--ink);color:var(--paper);padding:24px 0;font-size:13px;text-align:center}
 footer a{color:var(--accent-light)}
 @media(max-width:600px){.controls{top:0;position:static}.grid{grid-template-columns:1fr 1fr;gap:10px}.price{font-size:18px}.desc{font-size:13px}.nav ul{gap:12px}}
+.hero a,.empty a,.stock-links a{font-weight:700;text-decoration:underline;color:var(--primary-deep)}
+.row{flex-wrap:wrap}.hold{margin-top:2px}.body{min-width:0;overflow-wrap:anywhere}.search{min-width:0}
+.chip[hidden]{display:none}.picked .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+@media(max-width:600px){.chip{padding:7px 10px}.row{gap:5px}.stock-links a{display:inline-block}.body{padding:10px}.empty{padding:15px}}
 </style>
 </head>
 <body>
@@ -89,20 +93,23 @@ footer a{color:var(--accent-light)}
 <section class="hero">
   <div class="container">
     <div class="eyebrow">In Stock Now</div>
-    <h1>Doors on the lot today</h1>
-    <p>Live from our yard at 6200 Norwood Ave, Jacksonville. Call or text to hold one.</p>
+    <h1>In stock at Norwood</h1>
+    <p>Text <a href="sms:+19044035261">(904) 403-5261</a> to request a hold or call <a href="tel:9047686818">(904) 768-6818</a>. Wait for our confirmation before driving over.</p>
+    <p class="stock-links"><a href="/catalog.html">Browse door styles</a> · <a href="/special-order.html">Get a special-order quote</a></p>
     <div class="live" id="live">Loading live stock…</div>
   </div>
 </section>
 
 <div class="controls">
   <div class="container">
-    <input class="search" id="q" type="search" placeholder="Search: 36, fiberglass, left hand, 6-panel…" autocomplete="off">
+    <input class="search" id="q" aria-label="Search stock" type="search" placeholder="Search: 36, fiberglass, left hand, 6-panel…" autocomplete="off">
     <div class="chips" id="chips">
       <button class="chip on" data-f="all">All</button>
       <button class="chip" data-f="ext">Exterior</button>
       <button class="chip" data-f="int">Interior</button>
       <button class="chip" data-f="salv">Salvage deals</button>
+      <button class="chip" data-f="other" hidden>Other doors</button>
+      <button class="chip" data-f="supply">Trim &amp; supplies</button>
     </div>
     <span class="count" id="count"></span>
   </div>
@@ -112,12 +119,13 @@ footer a{color:var(--accent-light)}
 <main class="container" id="main"><div class="empty">Loading…</div></main>
 
 <div class="container">
-  <div class="note">Don't see your size? Most doors can be special ordered in about 1–2 weeks. <a href="/door-finder.html">Send us a photo with Door Finder</a> or call <a href="tel:9047686818">(904) 768-6818</a>. Stock moves fast — availability is confirmed when you call.</div>
+  <div class="note">Don't see your size? Most doors can be special ordered in about 1–2 weeks. <a href="/door-finder.html">Send us a photo with Door Finder</a> or call <a href="tel:9047686818">(904) 768-6818</a>. Stock moves fast. A hold is confirmed only when you hear back from us.</div>
 </div>
 <br>
 <div class="lb" id="lb"><button class="x" aria-label="Close">×</button><img id="lbimg" alt=""><div class="cap" id="lbcap"></div></div>
 <footer><div class="container">Norwood Supply · 6200 Norwood Ave, Jacksonville, FL 32208 · <a href="tel:9047686818">(904) 768-6818</a> · Family owned since 1971<br>Corner of Crestwood Street &amp; Norwood Avenue. Customer parking is on the south side of our building, entered from Crestwood.<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=30.3758656%2C-81.6677071&amp;travelmode=driving" target="_blank" rel="noopener">Directions to Crestwood parking</a></div></footer>
 
+<script src="/stock-rules.js?v=20261213a"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 <script>
@@ -128,31 +136,33 @@ var ITEMS=[],SALV=[],FILTER='all',Q='';
 var PICK=(new URLSearchParams(location.search).get('pick')||'').split(',').map(function(t){return t.trim()}).filter(Boolean);
 function tokenOf(d,salv){return salv?(d.salvNo?'s'+d.salvNo:d._id):(d.itemNo!=null&&d.itemNo!==''?String(d.itemNo):d._id)}
 function picked(d,salv){return PICK.indexOf(tokenOf(d,salv))>=0}
-var PHONE='9047686818';
+var PHONE='9044035261';
 
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function money(p){var n=parseFloat(p)||0;return '$'+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+function money(p){if(!(parseFloat(p)>0))return 'Ask for price';var n=parseFloat(p)||0;return '$'+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
 // Availability tiers instead of exact counts (counts are still being firmed up)
 function tier(n){n=parseInt(n)||0;if(n>=4)return['in','In stock'];if(n>=2)return['low','Low stock'];return['call','Last one — call']}
 function isSalv(d){return d.isSalvage===true||d.type==='salvage'||!!d.salvageType||String(d.sku||'').indexOf('SALVAGE-')===0}
-function kind(d){var s=(d.sku||d._id||'')+' '+(d.description||'');if(/DR-INT|interior|bifold|slab/i.test(s)&&!/DR-EXT|exterior/i.test(s))return'int';return'ext'}
+function kind(d){return NorwoodStock.kind(d)}
 function photo(d,salv){var r=salv?d.photo:(d.photoBase64||d.thumbnail);if(!r)return'';return salv||String(r).indexOf('data:')===0?r:'data:image/jpeg;base64,'+r}
 
 function card(d,salv){
-  var title=salv?(d.title||d.description):d.description;
+  var title=salv?(d.title||d.description):(d.description||d.title);
   var t=tier(salv?d.qty:d.qoh),src=photo(d,salv);
   var ref=salv?('Salvage #'+(d.salvNo||'')):('Item '+(d.itemNo||d.sku||''));
-  var body=encodeURIComponent('Hi Norwood, is this still available? '+ref+' — '+title);
+  var body=encodeURIComponent('Hi Norwood, could you confirm availability and hold '+ref+' — '+title+' for me? Please let me know when confirmed.');
+  var sep=/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)?'&':'?';
   return '<div class="card"><div class="ph">'+(src?'<img loading="lazy" alt="'+esc(title)+'" data-cap="'+esc(title+' — '+money(d.price))+'" src="'+esc(src)+'">':'Photo coming soon')+'</div>'
     +'<div class="body"><div class="desc">'+(salv?'<span class="salv">Salvage</span>':'')+esc(title)+'</div>'
     +(salv&&d.condition?'<div style="font-size:12px;color:var(--gray-mid)">Condition: '+esc(d.condition)+'</div>':'')
     +'<div class="row"><span class="price">'+money(d.price)+'</span><span class="pill '+t[0]+'">'+t[1]+'</span></div>'
-    +'<a class="hold" href="sms:+1'+PHONE+'?&body='+body+'">Text to hold</a></div></div>';
+    +'<a class="hold" href="sms:+1'+PHONE+sep+'body='+body+'">Text to hold</a></div></div>';
 }
 
 function render(){
-  var terms=Q.toLowerCase().split(/\s+/).filter(Boolean);
-  function m(d){var h=[d.description,d.title,d.itemNo,d.salvNo,d.sku,d.condition].join(' ').toLowerCase();return terms.every(function(t){return h.indexOf(t)>=0})}
+  var match=NorwoodStock.test(Q);
+  function m(d){return match([d.description,d.title,d.itemNo,d.salvNo,d.sku,d.condition].join(' '))}
+  document.querySelector('[data-f="other"]').hidden=FILTER!=='other'&&!ITEMS.some(d=>kind(d)==='other');
   var it=ITEMS.filter(m).filter(function(d){return FILTER==='all'||FILTER===kind(d)});
   var sv=(FILTER==='all'||FILTER==='salv')?SALV.filter(m):[];
   if(FILTER==='salv')it=[];
@@ -161,9 +171,13 @@ function render(){
   var h='';
   function sec(name,list,salv){if(!list.length)return;h+='<h2 class="section-title">'+name+' <small>'+list.length+' item'+(list.length>1?'s':'')+'</small></h2><div class="grid">'+list.map(function(d){return card(d,salv)}).join('')+'</div>'}
   if(PICK.length){sec('Picked for you',it,false);sec('Salvage &amp; B-grade picks',sv,true)}
-  else{sec('Exterior doors',ext,false);sec('Interior doors',int,false);sec('Salvage &amp; B-grade deals',sv,true)}
-  document.getElementById('main').innerHTML=h||'<div class="empty">Nothing matches that search right now — call us, we may have it or can order it.</div>';
-  var n=it.length+sv.length;document.getElementById('count').textContent=n+' showing';
+  else{sec('Exterior doors',ext,false);sec('Interior doors',int,false);sec('Other doors',it.filter(d=>kind(d)==='other'),false);sec('Salvage &amp; B-grade deals',sv,true);sec('Trim, hardware &amp; supplies',it.filter(d=>kind(d)==='supply'),false)}
+  var n=it.length+sv.length;
+  var prompt='<div class="empty">'+(PICK.length?'These selections are no longer listed as available.':'No current listings match. We may still have your size.')+' <a href="/special-order.html">Ask about a special order</a></div>';
+  var inside=FILTER==='int'&&!PICK.length?'<div class="note">Looking for a Shaker? <a href="/catalog.html?category=interior#shaker-construction">See interior styles and pricing</a> or <a href="/special-order.html?type=interior">request your size</a>. Confirm availability with our team.</div>':'';
+  document.getElementById('main').innerHTML=inside+(h||prompt);
+  document.getElementById('count').textContent=n+' showing';
+  if(PICK.length)document.getElementById('pickmsg').textContent=n+' available selection'+(n===1?'':'s')+' · Contact us to confirm a hold.';
 }
 
 db.collection('norwood').onSnapshot(function(snap){
@@ -171,9 +185,8 @@ db.collection('norwood').onSnapshot(function(snap){
   snap.forEach(function(doc){
     if(doc.id.indexOf('__')===0)return;
     var d=doc.data();d._id=doc.id;
-    if(d.removed||d.websiteHidden===true)return;
-    if(isSalv(d)){if(d.sold&&!(PICK.length&&picked(d,true)))return;if((parseInt(d.qty)||0)<=0&&!(PICK.length&&picked(d,true)))return;s.push(d)}
-    else{if((parseInt(d.qoh)||0)<=0&&!(PICK.length&&picked(d,false)))return;a.push(d)}
+    if(!NorwoodStock.available(d))return;
+    if(isSalv(d))s.push(d);else a.push(d);
   });
   a.sort(function(x,y){return(x.description||'').localeCompare(y.description||'')});
   s.sort(function(x,y){return(Number(y.salvNo)||0)-(Number(x.salvNo)||0)});
@@ -183,13 +196,13 @@ db.collection('norwood').onSnapshot(function(snap){
 
 document.getElementById('q').addEventListener('input',function(e){Q=e.target.value;render()});
 document.getElementById('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;FILTER=b.dataset.f;[].forEach.call(document.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});render()});
-if(PICK.length){document.body.classList.add('picked');document.querySelector('.hero h1').textContent='Doors picked for you';document.querySelector('.hero .eyebrow').textContent='Norwood Supply';document.getElementById('pickmsg').textContent=PICK.length+' door'+(PICK.length>1?'s':'')+' picked for you — tap a photo to see it big.'}
+if(PICK.length){document.body.classList.add('picked');document.querySelector('.hero h1').textContent='Picked for you';document.querySelector('.hero .eyebrow').textContent='Norwood Supply';document.getElementById('pickmsg').textContent=PICK.length+' door'+(PICK.length>1?'s':'')+' picked for you — tap a photo to see it big.'}
 var lb=document.getElementById('lb');
 document.getElementById('main').addEventListener('click',function(e){var im=e.target.closest('.ph img');if(!im)return;document.getElementById('lbimg').src=im.src;document.getElementById('lbcap').textContent=im.dataset.cap||'';lb.classList.add('on')});
 lb.addEventListener('click',function(e){if(e.target.id!=='lbimg')lb.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
-var p=new URLSearchParams(location.search);if(p.get('q')){Q=p.get('q');document.getElementById('q').value=Q}
-if(p.get('f')){var c=document.querySelector('.chip[data-f="'+p.get('f')+'"]');if(c)c.click()}
+var p=new URLSearchParams(location.search);if(!PICK.length&&p.get('q')){Q=p.get('q');document.getElementById('q').value=Q}
+if(!PICK.length&&p.get('f')){var c=[...document.querySelectorAll('.chip')].find(b=>b.dataset.f===p.get('f'));if(c)c.click()}
 </script>
 </body>
 </html>
