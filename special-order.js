@@ -66,7 +66,7 @@
     if(!plans&&qty)specs.push('Quantity: '+qty);
     if(read('notes'))specs.push(read('notes'));
     if(read('zip'))specs.push('Job ZIP: '+read('zip'));
-    const detail=specs.join('\n');
+
     if(read('name'))specs.push('Name: '+read('name'));
     specs.push('Please reply by '+read('via').toLowerCase()+(read('contact')?' • '+read('contact'):'')+'.');
     const message=specs.join('\n'), body=encodeURIComponent(message);
@@ -74,7 +74,7 @@
     by('preview').textContent=message;
     by('text').href='sms:+19044035261'+sep+'body='+body;
     by('email').href='mailto:office@norwoodsupply.com?subject='+encodeURIComponent(subject)+'&body='+body;
-    return {category:kind,name:read('name'),contact:read('contact'),notes:detail+'\nPreferred reply: '+read('via')};
+
   }
   form.onsubmit=e=>e.preventDefault();
   form.oninput=form.onchange=()=>{by('note').textContent='';refresh()};
@@ -99,13 +99,7 @@
     try{await navigator.clipboard.writeText(by('preview').textContent);by('note').textContent='Request copied. Paste it into a text or email and send.';}
     catch(_){by('note').textContent='Select and copy the request above.';}
   };
-  by('photo').onclick=e=>{
-    e.preventDefault();
-    try{
-      sessionStorage.setItem('norwood-photo-request',JSON.stringify({...refresh(),created:Date.now()}));
-      location.assign('/door-finder.html?from=quote');
-    }catch(_){by('note').textContent='Attach your door photo in your text or email app instead.';}
-  };
+  // Attachments stay in the shopper's chosen messaging app.
   by('plansLink').onclick=e=>{e.preventDefault();by('type').value='plans';refresh();by('notes').focus()};
   refresh();
 })();
