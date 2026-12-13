@@ -264,7 +264,7 @@ h1, h2, h3 { font-family: 'Lora', Georgia, serif; font-weight: 600; line-height:
 #contact-dialog::backdrop {background:rgba(0,0,0,.55);}
 #contact-dialog p {margin:16px 0;font-size:20px;}
 #inquiry-product, #inquiry-message, #inquiry-name, #inquiry-contact {width:100%;margin:8px 0 16px;padding:10px;font:inherit;}
-#inquiry-send, #contact-close {padding:12px 20px;background:#1e70b8;color:white;border:0;border-radius:6px;font:inherit;cursor:pointer;}
+#inquiry-send, #inquiry-copy, #contact-close {padding:12px 20px;background:#1e70b8;color:white;border:0;border-radius:6px;font:inherit;cursor:pointer;}
 @media(max-width:700px){.nav .container{flex-wrap:wrap;gap:12px}.nav ul{gap:12px;flex-wrap:wrap}.filter-tabs{flex-wrap:wrap}}
 #inquiry-error {color:#9b261e;}
 #contact-dialog label {display:block;margin-top:12px;}
@@ -291,7 +291,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "@id": "https://www.norwoodsupply.com/catalog.html#door-12",
       "name": "3/0 x 6/8 Fiberglass 6-Panel Exterior Prehung Door",
       "category": "Exterior Door",
-      "description": "White primed with a 4-9/16\" primed wood jamb. Our most popular door — plenty of left-hand and right-hand units in stock. Nominal size: 36\" x 80\". Also available in 32\" and 30\" widths, all 6/8 (80\") tall. Call or text to confirm your size and swing.",
+      "description": "Six-panel fiberglass prehung, white primed with a 4-9/16″ primed wood jamb. Nominal sizes 30″ × 80″, 32″ × 80″ and 36″ × 80″. Confirm width and swing. Inswing with wood jamb $229. Outswing adds $60, a composite jamb adds $100 and both add $160 ($389 total).",
       "image": "https://static.wixstatic.com/media/b98b97_56b826719d6446c5a1d4564242921d10~mv2.png",
       "brand": {
         "@type": "Brand",
@@ -516,7 +516,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "@id": "https://www.norwoodsupply.com/catalog.html#door-10",
       "name": "Craftsman Clear Glass",
       "category": "Exterior Door",
-      "description": "36\" wide door Actual unit size: 37-1/2\" x 81-1/2\" Fits rough opening: 38\" x 82\" Fiberglass - won't dent, rot or rust! Prehung in matching…",
+      "description": "Craftsman fiberglass prehung with clear glass. Shown at 36″ × 80″. Ask about other widths. For the listed 36″ door the unit measures 37-1/2″ × 81-1/2″ and fits a 38″ × 82″ rough opening. Inswing with wood jamb $349. Outswing adds $60, a composite jamb adds $100 and both add $160 ($509 total).",
       "image": "https://static.wixstatic.com/media/b98b97_951b62b96ca74917834dd335583ab6ad~mv2.png",
       "brand": {
         "@type": "Brand",
@@ -566,7 +566,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "@id": "https://www.norwoodsupply.com/catalog.html#door-13",
       "name": "Half-Lite Fiberglass Prehung Door",
       "category": "Exterior Door",
-      "description": "Fiberglass prehung exterior door with clear half-lite glass and no grilles. Available in 32\" x 80\" and 36\" x 80\". Actual unit sizes: 33-1/2\" x 81-1/2\" and 37-1/2\" x 81-1/2\". Fits rough openings: 34\" x 82\" and 38\" x 82\". Call or text to confirm size, swing and availability.",
+      "description": "Clear half-lite fiberglass prehung without grilles. Stock size 32″ × 80″ (2/8 width). For 36″ × 80″ (3/0) or another width, ask for price and lead time. Inswing with wood jamb $289. Outswing adds $60, a composite jamb adds $100 and both add $160 ($449 total).",
       "image": "https://www.norwoodsupply.com/images/half-lite-clear-no-grilles.jpg",
       "brand": {
         "@type": "Brand",
@@ -863,7 +863,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <nav class="nav">
       <ul>
         <li><a href="/#products">Categories</a></li>
-        <li><a href="/catalog.html" style="color: var(--primary);">Inventory</a></li>
+        <li><a href="/stock/">Inventory</a></li>
         <li><a href="/#tools">Tools</a></li>
         <li><a href="/#visit">Visit</a></li>
         <li><a href="tel:9047686818" class="nav-cta">Call (904) 768-6818</a></li>
@@ -880,7 +880,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container">
     <div class="eyebrow">Jacksonville’s door specialists</div>
     <h1>Find your <em>next door.</em></h1>
-    <p>A selection of doors we currently stock or recently had on the floor. Prices and availability change weekly — call or text us to confirm before you make the drive.</p>
+    <p>These are featured styles. Check current inventory for individual units or ask us to quote your size.</p>
+    <div class="door-values-actions"><a href="/stock/">See live inventory</a><a href="special-order.html">Get a special-order quote</a><a href="special-order.html?type=plans">Send a door list or plans</a></div>
   </div>
 </section>
 
@@ -906,7 +907,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <figure class="door-value-photo door-value-photo--fiberglass">
           <img src="images/featured-six-panel-fiberglass.webp" width="1024" height="1024" alt="White primed fiberglass six-panel exterior prehung door" loading="lazy">
         </figure>
-        <div><span class="door-value-label">Exterior door value</span><h3>6-Panel Fiberglass Prehung</h3><p class="door-value-price">$229 <span>prehung unit</span></p><p>A fiberglass exterior door—not a wood door—with a 4-9/16-inch primed wood jamb. White primed; ask about 30, 32 or 36 inch widths.</p><a href="#door-12">See the $229 fiberglass door →</a></div>
+        <div><span class="door-value-label">Exterior door value</span><h3>6-Panel Fiberglass Prehung</h3><p class="door-value-price">$229 <span>prehung unit</span></p><p>A fiberglass exterior door—not a wood door—with a 4-9/16-inch primed wood jamb. White primed; ask about 30, 32 or 36 inch widths.</p><a href="#door-12">See the $229 fiberglass door →</a><a href="special-order.html?style=six" style="display:block;margin-top:10px">Compare prices with upgrades →</a></div>
       </div>
     </div>
     <p class="door-values-detail"><a href="#shaker-construction">What is inside a shaker door? See construction details.</a></p>
@@ -932,7 +933,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="catalog-toolbar"><label for="catalog-sort">Sort by <select id="catalog-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A–Z</option></select></label></div>
     <p id="catalog-results" role="status" aria-live="polite">Showing 22 doors</p>
     <aside class="shaker-construction-note" id="shaker-construction" aria-labelledby="shaker-construction-title" hidden><h2 id="shaker-construction-title">About our interior shaker doors</h2><p>These doors have a solid wood frame (stiles and rails) with smooth MDF panels. The frame is solid wood; the panels are MDF, so the door is not all-MDF or entirely solid wood. The primed surface is ready to paint. Slab and prehung choices are listed with each door below.</p></aside>
-    <p id="catalog-empty" hidden>No matching doors. Try another search or category, or <a href="tel:9047686818">call us about other options</a>.</p>
+    <p id="catalog-empty" hidden>No matching styles. <a href="/stock/">Search live stock</a>, <a href="/special-order.html">ask about another size</a> or <a href="tel:9047686818">call us about other options</a>.</p>
     <div class="catalog-grid">
         <article id="door-12" class="catalog-card catalog-featured" data-cat="exterior">
           <div class="catalog-image">
@@ -942,7 +943,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="catalog-body">
             <h3>3/0 x 6/8 Fiberglass 6-Panel Exterior Prehung Door</h3>
             <div class="catalog-price">$229</div>
-            <p>White primed with a 4-9/16&quot; primed wood jamb. Our most popular door — plenty of left-hand and right-hand units in stock. Nominal size: 36&quot; x 80&quot;. Also available in 32&quot; and 30&quot; widths, all 6/8 (80&quot;) tall. Call or text to confirm your size and swing.</p>
+            <p>Six-panel fiberglass prehung, white primed with a 4-9/16″ primed wood jamb. Nominal sizes 30″ × 80″, 32″ × 80″ and 36″ × 80″. Confirm width and swing.</p>
+            <p><b>Wood jamb &amp; inswing included.</b> Outswing +$60 · Composite jamb +$100 · Both +$160 ($389 total).</p>
+            <a class="catalog-cta" style="font-weight:700" href="special-order.html?style=six">Check widths &amp; upgrades →</a>
             <a href="tel:9047686818" class="catalog-cta">Call about this →</a>
             <a class="catalog-cta catalog-text" href="sms:9044035261?body=Hey%20Norwood%20Supply%2C%20I%20am%20interested%20in%20the%20%24229%203%2F0%20x%206%2F8%20Fiberglass%206-Panel%20Exterior%20Prehung%20Door.%20Is%20my%20size%20and%20swing%20available%3F%20https%3A%2F%2Fwww.norwoodsupply.com%2Fcatalog.html%23door-12">Text about this door →</a>
           </div>
@@ -998,7 +1001,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="catalog-body">
             <h3>3-Lite Craftsman style</h3>
             <div class="catalog-price">$599</div>
-            <p>mooth fiberglass construction 3-Lite Craftsman style glass Flush-glazed (no surface-mounted inserts) Prehung door unit 4-9/16" composite…</p>
+            <p>Smooth fiberglass construction 3-Lite Craftsman style glass Flush-glazed (no surface-mounted inserts) Prehung door unit 4-9/16" composite…</p>
             <a href="tel:9047686818" class="catalog-cta">Call about this →</a>
             <a class="catalog-cta catalog-text" href="sms:9044035261?body=Hi%20Norwood%20Supply%2C%20is%20this%20door%20available%3F%203-Lite%20Craftsman%20style%20https%3A%2F%2Fwww.norwoodsupply.com%2Fcatalog.html%23door-5">Text about this door →</a>
           </div>
@@ -1063,7 +1066,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="catalog-body">
             <h3>Craftsman Clear Glass</h3>
             <div class="catalog-price">$349</div>
-            <p>36" wide door Actual unit size: 37-1/2" x 81-1/2" Fits rough opening: 38" x 82" Fiberglass - won't dent, rot or rust! Prehung in matching…</p>
+            <p>Craftsman fiberglass prehung with clear glass. Shown at 36″ × 80″. Ask about other widths. For the listed 36″ door the unit measures 37-1/2″ × 81-1/2″ and fits a 38″ × 82″ rough opening.</p>
+            <p><b>Wood jamb &amp; inswing included.</b> Outswing +$60 · Composite jamb +$100 · Both +$160 ($509 total).</p>
+            <a class="catalog-cta" style="font-weight:700" href="special-order.html?style=craft">Check widths &amp; upgrades →</a>
             <a href="tel:9047686818" class="catalog-cta">Call about this →</a>
             <a class="catalog-cta catalog-text" href="sms:9044035261?body=Hi%20Norwood%20Supply%2C%20is%20this%20door%20available%3F%20Craftsman%20Clear%20Glass%20https%3A%2F%2Fwww.norwoodsupply.com%2Fcatalog.html%23door-10">Text about this door →</a>
           </div>
@@ -1089,7 +1094,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="catalog-body">
             <h3>Half-Lite Fiberglass Prehung Door</h3>
             <div class="catalog-price">$289</div>
-            <p>Fiberglass prehung exterior door with clear half-lite glass and no grilles. Available in 32" x 80" and 36" x 80". Actual unit sizes: 33-1/2" x 81-1/2" and 37-1/2" x 81-1/2". Fits rough openings: 34" x 82" and 38" x 82". Call or text to confirm size, swing and availability.</p>
+            <p>Clear half-lite fiberglass prehung without grilles. Stock size 32″ × 80″ (2/8 width). For 36″ × 80″ (3/0) or another width, ask for price and lead time.</p>
+            <p><b>Wood jamb &amp; inswing included.</b> Outswing +$60 · Composite jamb +$100 · Both +$160 ($449 total).</p>
+            <a class="catalog-cta" style="font-weight:700" href="special-order.html?style=half">Check widths &amp; upgrades →</a>
             <a href="tel:9047686818" class="catalog-cta">Call about this →</a>
             <a class="catalog-cta catalog-text" href="sms:9044035261?body=Hi%20Norwood%20Supply%2C%20is%20this%20door%20available%3F%20Half-Lite%20Fiberglass%20Prehung%20Door%20https%3A%2F%2Fwww.norwoodsupply.com%2Fcatalog.html%23door-13">Text about this door →</a>
           </div>
@@ -1252,23 +1259,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 
+<script src="stock-rules.js?v=20261213a"></script>
 <script>
 const cards = Array.from(document.querySelectorAll('.catalog-card'));
 const tabs = Array.from(document.querySelectorAll('.filter-tab'));
 const search = document.getElementById('catalog-search');
 const shakerNote = document.getElementById('shaker-construction');
 const requestedCategory = new URLSearchParams(location.search).get('category');
-let category = requestedCategory === 'interior' ? 'interior' : 'all';
+let category = ['exterior','interior'].includes(requestedCategory) ? requestedCategory : 'all';
 tabs.forEach(tab => {
   tab.classList.toggle('active', tab.dataset.filter === category);
   tab.setAttribute('aria-pressed', String(tab.dataset.filter === category));
 });
 function filterCatalog() {
-  const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matches = NorwoodStock.test(search.value);
   let count = 0;
   cards.forEach(card => {
     const text = card.textContent.toLowerCase();
-    const show = (category === 'all' || card.dataset.cat === category) && words.every(word => text.includes(word));
+    const show = (category === 'all' || card.dataset.cat === category) && matches(text);
     card.classList.toggle('hidden', !show);
     if (show) count++;
   });
@@ -1295,7 +1303,7 @@ if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
 <dialog id="contact-dialog" aria-labelledby="contact-title">
   <h2 id="contact-title">Request info about this door</h2>
   <p id="contact-number" hidden>Call (904) 768-6818</p>
-  <form id="catalog-inquiry-form">
+  <form id="catalog-inquiry-form" method="dialog">
     <label for="inquiry-product">Selected door</label>
     <textarea id="inquiry-product" rows="3" readonly></textarea>
     <label for="inquiry-name">Your name</label>
@@ -1305,16 +1313,55 @@ if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
     <p id="inquiry-reply-help">Norwood will reply using the phone number or email you enter here.</p>
     <label for="inquiry-message">What would you like to know?</label>
     <textarea id="inquiry-message" name="message" rows="3" maxlength="2000">Is this door available?</textarea>
-    <div hidden aria-hidden="true"><label>Website<input name="website" id="inquiry-website" tabindex="-1" autocomplete="off"></label></div>
-    <p id="inquiry-error" role="alert" hidden></p>
-    <button type="submit" id="inquiry-send">Send Inquiry</button>
-    <p><small>Your details are used to respond to this inquiry. <a href="/privacy.html">Privacy policy</a></small></p>
+    <button type="submit" id="inquiry-send">Review in email app</button>
+    <button type="button" id="inquiry-copy">Copy request</button>
+    <textarea hidden readonly id="inquiry-fallback" rows="5" style="width:100%" aria-label="Request to copy"></textarea>
+    <p><small>Attach photos in your email app, then press Send. You can also text (904) 403-5261. <a href="/privacy.html">Privacy policy</a></small></p>
   </form>
   <p id="inquiry-success" role="status" hidden></p>
   <button type="button" id="contact-close">Close</button>
 </dialog>
-<!-- Release only after the inquiry receiver has been deployed and verified. -->
-<script src="catalog-inquiry.js" data-endpoint="https://doorfinder-933963197210.us-central1.run.app"></script>
+<script>
+(function(){
+  'use strict';
+  const get=id=>document.getElementById(id), modal=get('contact-dialog'), form=get('catalog-inquiry-form');
+  const status=get('inquiry-success');
+  function feedback(message){status.hidden=false;status.textContent=message;}
+  document.querySelectorAll('.catalog-text').forEach(link=>{
+    const card=link.closest('article');
+    const label=card.querySelector('h3').textContent.trim();
+    const mail=document.createElement('a');
+    mail.className='catalog-cta';
+    mail.style.cssText='display:block;margin-top:12px';
+    mail.href='mailto:office@norwoodsupply.com?subject='+encodeURIComponent('Door inquiry • '+label);
+    mail.textContent='Email about this door →';
+    mail.addEventListener('click',event=>{
+      if(!modal.showModal)return;
+      event.preventDefault();
+      get('inquiry-product').value=label+'\nhttps://www.norwoodsupply.com/catalog.html#'+card.id;
+      status.hidden=true;
+      modal.showModal();
+    });
+    link.after(mail);
+  });
+  function message(){
+    return [get('inquiry-product').value,get('inquiry-message').value.trim(),get('inquiry-name').value.trim(),get('inquiry-contact').value.trim()].filter(Boolean).join('\n');
+  }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const draft='mailto:office@norwoodsupply.com?subject='+encodeURIComponent('Door inquiry • '+get('inquiry-product').value.split('\n')[0])+'&body='+encodeURIComponent(message());
+    if(draft.length>1900){feedback('This request is long. Use Copy request and paste it into an email to office@norwoodsupply.com.');return;}
+    feedback('Finish sending in your email app. If it didn’t open, copy the request and email office@norwoodsupply.com.');
+    location.href=draft;
+  });
+  get('inquiry-copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(message());feedback('Copied. Paste into an email to office@norwoodsupply.com or a text to (904) 403-5261.');}
+    catch(_){const area=get('inquiry-fallback');area.hidden=false;area.value=message();area.select();feedback('Copy the selected request and send to office@norwoodsupply.com.');}
+  };
+  get('contact-close').onclick=()=>modal.close();
+  modal.onclose=()=>{get('inquiry-fallback').hidden=true;};
+})();
+</script>
 
 <dialog id="photo-dialog" aria-labelledby="photo-title"><button type="button" id="photo-close">Close</button><h2 id="photo-title"></h2><img id="photo-full" alt=""><div class="photo-modal-controls"><button type="button" id="photo-prev" hidden>Previous photo</button><span id="photo-view-label">Door photo</span><button type="button" id="photo-next" hidden>Installed example</button></div><p id="photo-details"></p></dialog>
 <script src="catalog-gallery.js"></script>
