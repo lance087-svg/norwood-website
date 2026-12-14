@@ -155,9 +155,47 @@ function card(d,salv){
   var sep=/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)?'&':'?';
   return '<div class="card"><div class="ph">'+(src?'<img loading="lazy" alt="'+esc(title)+'" data-cap="'+esc(title+' — '+money(d.price))+'" src="'+esc(src)+'">':'Photo coming soon')+'</div>'
     +'<div class="body"><div class="desc">'+(salv?'<span class="salv">Salvage</span>':'')+esc(title)+'</div>'
+    +(!salv&&kind(d)!=='supply'?doorNote():'')
     +(salv&&d.condition?'<div style="font-size:12px;color:var(--gray-mid)">Condition: '+esc(d.condition)+'</div>':'')
     +'<div class="row"><span class="price">'+money(d.price)+'</span><span class="pill '+t[0]+'">'+t[1]+'</span></div>'
     +'<a class="hold" href="sms:+1'+PHONE+sep+'body='+body+'">Text to hold</a></div></div>';
+}
+
+function doorStyle(d){
+  var title=String(d.description||d.title||'');
+  return title.replace(/\b(?:[1-4]\/(?:10|[0-9])|\d{2})\s*["″]?\s*[x×]\s*(?:6\/8|80)\b\s*["″]?/gi,' ')
+    .replace(/\b(?:2\/[0468]|3\/0|(?:24|28|30|32|34|36)\s*(?:["″]|inch(?:es)?\b))/gi,' ')
+    .replace(/\b(?:left|right)(?:[- ]hand(?:ed)?)?\b|\b(?:lh|rh)(?:is|os)?\b|\b(?:in|out)[- ]?swing\b/gi,' ')
+    .replace(/\s+/g,' ').replace(/^[\s,|–-]+|[\s,|–-]+$/g,'').trim();
+}
+function doorNote(){return '<p>Standard height 6′8″. Left- or right-hand inswing or outswing. Add $60 for outswing. Confirm your size and swing with us.</p>'}
+function listings(list,salv){
+  var groups=new Map();
+  list.forEach(function(d){
+    var style=doorStyle(d);
+    var key=!salv&&kind(d)!=='supply'&&style?kind(d)+'|'+style.toLowerCase():d;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(d);
+  });
+  return Array.from(groups.values());
+}
+function listing(group,salv){
+  var d=group.find(function(v){return photo(v,salv)})||group[0];
+  if(group.length===1)return card(d,salv);
+  var title=doorStyle(d),src=photo(d,false);
+  var widths=new Set(),prices=[];
+  group.forEach(function(v){
+    var size=String(v.description||v.title).match(/\b([1-4])\/(10|[0-9])\b|\b(\d{2})\s*(?=["″]|inch|[x×]\s*(?:80|6\/8))/i);
+    if(size)widths.add(size[3]?Number(size[3]):12*Number(size[1])+Number(size[2]));
+    if(Number(v.price)>0)prices.push(Number(v.price));
+  });
+  var summary=(widths.size?'<p>Widths: '+Array.from(widths).sort(function(a,b){return a-b}).join('″, ')+'″</p>':'')+
+    (prices.length?'<span class="price">'+(Math.min(...prices)!==Math.max(...prices)?'From ':'')+money(Math.min(...prices))+'</span>':'');
+  var variants=group.map(function(v){
+    var markup=card(v,false);
+    return '<li>'+esc(v.description||v.title)+' · '+money(v.price)+' · '+tier(v.qoh)[1]+' '+markup.slice(markup.indexOf('<a class="hold"'),markup.indexOf('</a>')+4)+'</li>';
+  }).join('');
+  return '<div class="card"><div class="ph">'+(src?'<img loading="lazy" src="'+esc(src)+'" alt="'+esc(title)+'" data-cap="'+esc(title)+'">':'Photo coming soon')+'</div><div class="body"><div class="desc">'+esc(title)+'</div>'+summary+doorNote()+'<details><summary>Stocked options ('+group.length+')</summary><ul>'+variants+'</ul></details></div></div>';
 }
 
 function render(){
@@ -170,14 +208,14 @@ function render(){
   if(PICK.length){it=it.filter(function(d){return picked(d,false)});sv=sv.filter(function(d){return picked(d,true)})}
   var ext=it.filter(function(d){return kind(d)==='ext'}),int=it.filter(function(d){return kind(d)==='int'});
   var h='';
-  function sec(name,list,salv){if(!list.length)return;h+='<h2 class="section-title">'+name+' <small>'+list.length+' item'+(list.length>1?'s':'')+'</small></h2><div class="grid">'+list.map(function(d){return card(d,salv)}).join('')+'</div>'}
+  function sec(name,list,salv){if(!list.length)return;var groups=listings(list,salv);h+='<h2 class="section-title">'+name+' <small>'+groups.length+' listing'+(groups.length>1?'s':'')+'</small></h2><div class="grid">'+groups.map(function(g){return listing(g,salv)}).join('')+'</div>'}
   if(PICK.length){sec('Picked for you',it,false);sec('Salvage &amp; B-grade picks',sv,true)}
   else{sec('Exterior doors',ext,false);sec('Interior doors',int,false);sec('Other doors',it.filter(d=>kind(d)==='other'),false);sec('Salvage &amp; B-grade deals',sv,true);sec('Trim, hardware &amp; supplies',it.filter(d=>kind(d)==='supply'),false)}
   var n=it.length+sv.length;
   var prompt='<div class="empty">'+(PICK.length?'These selections are no longer listed as available.':'No current listings match. We may still have your size.')+' <a href="/special-order.html">Ask about a special order</a></div>';
   var inside=FILTER==='int'&&!PICK.length?'<div class="note">Looking for a Shaker? <a href="/catalog.html?category=interior#shaker-construction">See interior styles and pricing</a> or <a href="/special-order.html?type=interior">request your size</a>. Confirm availability with our team.</div>':'';
   document.getElementById('main').innerHTML=inside+(h||prompt);
-  document.getElementById('count').textContent=n+' showing';
+  document.getElementById('count').textContent=n+' stock item'+(n===1?'':'s');
   if(PICK.length)document.getElementById('pickmsg').textContent=n+' available selection'+(n===1?'':'s')+' · Contact us to confirm a hold.';
 }
 
